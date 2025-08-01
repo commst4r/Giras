@@ -24,7 +24,7 @@ Preferred communication style: Simple, everyday language.
 - **Language**: TypeScript with ES modules
 - **API Design**: RESTful API endpoints with JSON responses
 - **Database Layer**: Drizzle ORM for type-safe database operations
-- **Storage**: In-memory storage implementation with interface for easy database switching
+- **Storage**: PostgreSQL database with Drizzle ORM for persistent data storage
 - **Validation**: Zod schemas for request/response validation
 
 ### Database Design
