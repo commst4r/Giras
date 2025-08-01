@@ -10,6 +10,9 @@ This is a sports team management application built with a full-stack architectur
 - **Event Types**: Updated to use Arabic event types: "مباراة" (match), "فعالية" (event), "اجتماع" (meeting)  
 - **Navigation**: Updated bottom navigation to route to schedules page instead of scrolling
 - **Database**: Added events table with full CRUD API endpoints
+- **Teammates Feature**: Added clickable team name that shows teammates list with WhatsApp and phone call integration
+- **Communication**: Chat icon opens WhatsApp, phone icon opens phone dialer app
+- **Database Schema**: Added phone numbers to players table
 
 ## User Preferences
 

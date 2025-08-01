@@ -7,6 +7,7 @@ export const players = pgTable("players", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   teamId: varchar("team_id").notNull(),
+  phoneNumber: text("phone_number"),
 });
 
 export const teams = pgTable("teams", {

@@ -22,6 +22,7 @@ interface Teammate {
   id: string;
   name: string;
   teamId: string;
+  phoneNumber?: string;
 }
 
 export default function PlayerProfile({ playerData }: PlayerProfileProps) {
@@ -114,12 +115,24 @@ export default function PlayerProfile({ playerData }: PlayerProfileProps) {
                         <span className="font-medium text-gray-800">{teammate.name}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <button className="p-2 bg-blue-50 text-blue-600 rounded-full hover:bg-blue-100 transition-colors touch-feedback">
-                          <MessageCircle className="h-4 w-4" />
-                        </button>
-                        <button className="p-2 bg-green-50 text-green-600 rounded-full hover:bg-green-100 transition-colors touch-feedback">
-                          <Phone className="h-4 w-4" />
-                        </button>
+                        {teammate.phoneNumber && (
+                          <>
+                            <a
+                              href={`https://wa.me/${teammate.phoneNumber.replace(/[^0-9]/g, '')}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 bg-blue-50 text-blue-600 rounded-full hover:bg-blue-100 transition-colors touch-feedback"
+                            >
+                              <MessageCircle className="h-4 w-4" />
+                            </a>
+                            <a
+                              href={`tel:${teammate.phoneNumber}`}
+                              className="p-2 bg-green-50 text-green-600 rounded-full hover:bg-green-100 transition-colors touch-feedback"
+                            >
+                              <Phone className="h-4 w-4" />
+                            </a>
+                          </>
+                        )}
                       </div>
                     </div>
                   ))}

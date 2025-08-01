@@ -47,57 +47,70 @@ export async function seedData() {
       {
         name: "أحمد محمد",
         teamId: team1.id,
+        phoneNumber: "+966501234567",
       },
       {
         name: "خالد أحمد",
         teamId: team1.id,
+        phoneNumber: "+966507654321",
       },
       {
         name: "سالم يوسف",
         teamId: team1.id,
+        phoneNumber: "+966509876543",
       },
       {
         name: "عمر محمود",
         teamId: team1.id,
+        phoneNumber: "+966502468135",
       },
       // Team 2 players
       {
         name: "محمد علي", 
         teamId: team2.id,
+        phoneNumber: "+966551234567",
       },
       {
         name: "حسن إبراهيم",
         teamId: team2.id,
+        phoneNumber: "+966557654321",
       },
       {
         name: "فيصل عبدالله",
         teamId: team2.id,
+        phoneNumber: "+966559876543",
       },
       // Team 3 players
       {
         name: "علي أحمد",
         teamId: team3.id,
+        phoneNumber: "+966581234567",
       },
       {
         name: "سعد محمد",
         teamId: team3.id,
+        phoneNumber: "+966587654321",
       },
       {
         name: "ناصر عبدالرحمن",
         teamId: team3.id,
+        phoneNumber: "+966589876543",
       },
       // Team 4 players
       {
         name: "يوسف سالم",
         teamId: team4.id,
+        phoneNumber: "+966561234567",
       },
       {
         name: "راشد محمد",
         teamId: team4.id,
+        phoneNumber: "+966567654321",
       },
       {
         name: "عبدالله خالد",
         teamId: team4.id,
+        phoneNumber: "+966569876543",
       },
     ]);
 
