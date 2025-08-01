@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { Trophy, Home as HomeIcon, Calendar } from "lucide-react";
 import PlayerProfile from "@/components/player-profile";
 import TodoSection from "@/components/todo-section";
 import TeamRankings from "@/components/team-rankings";
-import SchedulesSection from "@/components/schedules-section";
 
 export default function Home() {
+  const [, setLocation] = useLocation();
   const [activeTab, setActiveTab] = useState("home");
   
   const { data: playerData, isLoading: isPlayerLoading } = useQuery({
@@ -49,7 +50,6 @@ export default function Home() {
       <main className="pb-20 custom-scroll overflow-y-auto">
         <PlayerProfile playerData={playerData} />
         <TodoSection teamId={playerData?.player?.teamId} />
-        <SchedulesSection />
         <TeamRankings teams={teams} currentTeamId={playerData?.player?.teamId} />
       </main>
 
@@ -71,11 +71,8 @@ export default function Home() {
           
           <button 
             onClick={() => {
-              const schedulesSection = document.getElementById('schedules-section');
-              if (schedulesSection) {
-                schedulesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                setActiveTab("schedules");
-              }
+              setLocation("/schedules");
+              setActiveTab("schedules");
             }}
             className={`flex flex-col items-center py-2 px-4 transition-colors touch-feedback ${
               activeTab === "schedules" ? "text-primary" : "text-gray-400 hover:text-primary"

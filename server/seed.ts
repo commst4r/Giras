@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { players, teams, todos } from "@shared/schema";
+import { players, teams, todos, events } from "@shared/schema";
 
 export async function seedData() {
   try {
@@ -70,6 +70,46 @@ export async function seedData() {
         completed: false,
       },
     ]);
+
+    // Seed events
+    const existingEvents = await db.select().from(events);
+    if (existingEvents.length === 0) {
+      await db.insert(events).values([
+        {
+          title: "مباراة ضد فريق النجوم",
+          date: "2025-08-05",
+          time: "17:00",
+          location: "ملعب النادي الرئيسي",
+          type: "match",
+          description: "مباراة مهمة في الدوري المحلي"
+        },
+        {
+          title: "تدريب جماعي",
+          date: "2025-08-03",
+          time: "16:30",
+          location: "ملعب التدريب",
+          type: "training",
+          description: "تدريب على التكتيكات الجديدة"
+        },
+        {
+          title: "اجتماع الفريق",
+          date: "2025-08-07",
+          time: "19:00",
+          location: "قاعة الاجتماعات",
+          type: "meeting",
+          description: "مناقشة الاستراتيجية للمباريات القادمة"
+        },
+        {
+          title: "مباراة ودية",
+          date: "2025-08-10",
+          time: "18:00",
+          location: "ملعب خارجي",
+          type: "match",
+          description: "مباراة تجريبية لاختبار التشكيلة"
+        }
+      ]);
+      console.log("Events seeded!");
+    }
 
     console.log("Database seeded successfully");
   } catch (error) {

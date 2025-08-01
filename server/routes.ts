@@ -1,8 +1,9 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTodoSchema, players } from "@shared/schema";
+import { insertTodoSchema, insertEventSchema, players, events } from "@shared/schema";
 import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get current player (assuming first player for simplicity)
@@ -77,6 +78,63 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const deleted = await storage.deleteTodo(id);
       if (!deleted) {
         return res.status(404).json({ message: "Todo not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Get all events
+  app.get("/api/events", async (req, res) => {
+    try {
+      const allEvents = await db.select().from(events).orderBy(events.date, events.time);
+      res.json(allEvents);
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Create new event
+  app.post("/api/events", async (req, res) => {
+    try {
+      const eventData = insertEventSchema.parse(req.body);
+      const [newEvent] = await db.insert(events).values(eventData).returning();
+      res.json(newEvent);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid event data" });
+    }
+  });
+
+  // Update event
+  app.put("/api/events/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const eventData = insertEventSchema.parse(req.body);
+      const [updatedEvent] = await db.update(events)
+        .set(eventData)
+        .where(eq(events.id, id))
+        .returning();
+      
+      if (!updatedEvent) {
+        return res.status(404).json({ message: "Event not found" });
+      }
+      res.json(updatedEvent);
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Delete event
+  app.delete("/api/events/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const [deletedEvent] = await db.delete(events)
+        .where(eq(events.id, id))
+        .returning();
+      
+      if (!deletedEvent) {
+        return res.status(404).json({ message: "Event not found" });
       }
       res.json({ success: true });
     } catch (error) {
