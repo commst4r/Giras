@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { User, Trophy, Home as HomeIcon, Users, TrendingUp, Settings } from "lucide-react";
+import { Trophy, Home as HomeIcon } from "lucide-react";
 import PlayerProfile from "@/components/player-profile";
 import TodoSection from "@/components/todo-section";
 import TeamRankings from "@/components/team-rankings";
@@ -50,25 +50,15 @@ export default function Home() {
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 right-0 left-0 max-w-sm mx-auto bg-white border-t border-gray-200 shadow-lg">
-        <div className="flex items-center justify-around py-2">
-          <button className="flex flex-col items-center py-2 px-3 text-primary touch-feedback">
-            <HomeIcon className="h-5 w-5 mb-1" />
-            <span className="text-xs font-medium">الرئيسية</span>
+        <div className="flex items-center justify-around py-3">
+          <button className="flex flex-col items-center py-3 px-6 text-primary touch-feedback">
+            <HomeIcon className="h-6 w-6 mb-1" />
+            <span className="text-sm font-medium">الرئيسية</span>
           </button>
           
-          <button className="flex flex-col items-center py-2 px-3 text-gray-400 hover:text-primary transition-colors touch-feedback">
-            <Users className="h-5 w-5 mb-1" />
-            <span className="text-xs">الفريق</span>
-          </button>
-          
-          <button className="flex flex-col items-center py-2 px-3 text-gray-400 hover:text-primary transition-colors touch-feedback">
-            <TrendingUp className="h-5 w-5 mb-1" />
-            <span className="text-xs">الإحصائيات</span>
-          </button>
-          
-          <button className="flex flex-col items-center py-2 px-3 text-gray-400 hover:text-primary transition-colors touch-feedback">
-            <Settings className="h-5 w-5 mb-1" />
-            <span className="text-xs">الإعدادات</span>
+          <button className="flex flex-col items-center py-3 px-6 text-gray-400 hover:text-primary transition-colors touch-feedback">
+            <Trophy className="h-6 w-6 mb-1" />
+            <span className="text-sm">الترتيب</span>
           </button>
         </div>
       </nav>
