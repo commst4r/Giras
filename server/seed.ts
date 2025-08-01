@@ -43,7 +43,7 @@ export async function seedData() {
 
     // Create multiple players for teams
     await db.insert(players).values([
-      // Team 1 players
+      // Team 1 players (10 players)
       {
         name: "أحمد محمد",
         teamId: team1.id,
@@ -63,6 +63,36 @@ export async function seedData() {
         name: "عمر محمود",
         teamId: team1.id,
         phoneNumber: "+966502468135",
+      },
+      {
+        name: "محمود علي",
+        teamId: team1.id,
+        phoneNumber: "+966503691470",
+      },
+      {
+        name: "حسام محمد",
+        teamId: team1.id,
+        phoneNumber: "+966504817392",
+      },
+      {
+        name: "فارس عبدالله",
+        teamId: team1.id,
+        phoneNumber: "+966505928463",
+      },
+      {
+        name: "طارق أحمد",
+        teamId: team1.id,
+        phoneNumber: "+966506174859",
+      },
+      {
+        name: "نايف سعد",
+        teamId: team1.id,
+        phoneNumber: "+966508395627",
+      },
+      {
+        name: "بندر خالد",
+        teamId: team1.id,
+        phoneNumber: "+966509517384",
       },
       // Team 2 players
       {
