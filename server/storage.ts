@@ -1,5 +1,6 @@
-import { type Player, type InsertPlayer, type Team, type InsertTeam, type Todo, type InsertTodo } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type Player, type InsertPlayer, type Team, type InsertTeam, type Todo, type InsertTodo, players, teams, todos } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // Player methods
@@ -19,98 +20,74 @@ export interface IStorage {
   deleteTodo(id: string): Promise<boolean>;
 }
 
-export class MemStorage implements IStorage {
-  private players: Map<string, Player>;
-  private teams: Map<string, Team>;
-  private todos: Map<string, Todo>;
-
-  constructor() {
-    this.players = new Map();
-    this.teams = new Map();
-    this.todos = new Map();
-    
-    // Initialize with some default data
-    this.initializeData();
-  }
-
-  private async initializeData() {
-    // Create teams
-    const team1 = await this.createTeam({ name: "الأهلي الرياضي", points: 1250, wins: 4 });
-    const team2 = await this.createTeam({ name: "برشلونة الرياضي", points: 2150, wins: 5 });
-    const team3 = await this.createTeam({ name: "ريال مدريد", points: 980, wins: 3 });
-    const team4 = await this.createTeam({ name: "مانشستر يونايتد", points: 750, wins: 2 });
-    const team5 = await this.createTeam({ name: "تشيلسي", points: 420, wins: 1 });
-
-    // Create player
-    await this.createPlayer({ name: "أحمد محمد", teamId: team1.id });
-
-    // Create some todos
-    await this.createTodo({ teamId: team1.id, text: "تحضير المعدات للمباراة القادمة", completed: false });
-    await this.createTodo({ teamId: team1.id, text: "مراجعة تكتيكات الفريق", completed: true });
-    await this.createTodo({ teamId: team1.id, text: "تنظيم جلسة تدريبية إضافية", completed: false });
-    await this.createTodo({ teamId: team1.id, text: "حجز الملعب لمباراة الودية", completed: false });
-  }
-
+export class DatabaseStorage implements IStorage {
   async getPlayer(id: string): Promise<Player | undefined> {
-    return this.players.get(id);
+    const [player] = await db.select().from(players).where(eq(players.id, id));
+    return player || undefined;
   }
 
   async createPlayer(insertPlayer: InsertPlayer): Promise<Player> {
-    const id = randomUUID();
-    const player: Player = { ...insertPlayer, id };
-    this.players.set(id, player);
+    const [player] = await db
+      .insert(players)
+      .values(insertPlayer)
+      .returning();
     return player;
   }
 
   async getTeam(id: string): Promise<Team | undefined> {
-    return this.teams.get(id);
+    const [team] = await db.select().from(teams).where(eq(teams.id, id));
+    return team || undefined;
   }
 
   async getAllTeams(): Promise<Team[]> {
-    return Array.from(this.teams.values()).sort((a, b) => b.points - a.points);
+    const allTeams = await db.select().from(teams).orderBy(teams.points);
+    return allTeams.reverse(); // Sort by points descending
   }
 
   async createTeam(insertTeam: InsertTeam): Promise<Team> {
-    const id = randomUUID();
-    const team: Team = { ...insertTeam, id };
-    this.teams.set(id, team);
+    const [team] = await db
+      .insert(teams)
+      .values(insertTeam)
+      .returning();
     return team;
   }
 
   async updateTeamPoints(id: string, points: number): Promise<Team | undefined> {
-    const team = this.teams.get(id);
-    if (team) {
-      const updatedTeam = { ...team, points };
-      this.teams.set(id, updatedTeam);
-      return updatedTeam;
-    }
-    return undefined;
+    const [team] = await db
+      .update(teams)
+      .set({ points })
+      .where(eq(teams.id, id))
+      .returning();
+    return team || undefined;
   }
 
   async getTodosByTeam(teamId: string): Promise<Todo[]> {
-    return Array.from(this.todos.values()).filter(todo => todo.teamId === teamId);
+    return await db.select().from(todos).where(eq(todos.teamId, teamId));
   }
 
   async createTodo(insertTodo: InsertTodo): Promise<Todo> {
-    const id = randomUUID();
-    const todo: Todo = { ...insertTodo, id };
-    this.todos.set(id, todo);
+    const [todo] = await db
+      .insert(todos)
+      .values(insertTodo)
+      .returning();
     return todo;
   }
 
   async updateTodo(id: string, updates: Partial<Todo>): Promise<Todo | undefined> {
-    const todo = this.todos.get(id);
-    if (todo) {
-      const updatedTodo = { ...todo, ...updates };
-      this.todos.set(id, updatedTodo);
-      return updatedTodo;
-    }
-    return undefined;
+    const [todo] = await db
+      .update(todos)
+      .set(updates)
+      .where(eq(todos.id, id))
+      .returning();
+    return todo || undefined;
   }
 
   async deleteTodo(id: string): Promise<boolean> {
-    return this.todos.delete(id);
+    const result = await db
+      .delete(todos)
+      .where(eq(todos.id, id));
+    return result.rowCount > 0;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

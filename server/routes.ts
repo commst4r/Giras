@@ -1,14 +1,17 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTodoSchema } from "@shared/schema";
+import { insertTodoSchema, players } from "@shared/schema";
+import { db } from "./db";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get current player (assuming first player for simplicity)
   app.get("/api/player", async (req, res) => {
     try {
-      const players = Array.from((storage as any).players.values());
-      const player = players[0];
+      // For now, we'll get the first player from the database
+      // In a real app, this would be based on authentication
+      const allPlayers = await db.select().from(players);
+      const player = allPlayers[0];
       if (!player) {
         return res.status(404).json({ message: "Player not found" });
       }
