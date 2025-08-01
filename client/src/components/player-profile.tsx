@@ -36,7 +36,7 @@ export default function PlayerProfile({ playerData }: PlayerProfileProps) {
 
   return (
     <section className="p-4 fade-in">
-      <div className="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-6 text-primary-foreground shadow-lg mb-6">
+      <div className="from-primary to-primary/80 rounded-2xl p-6 text-primary-foreground shadow-lg bg-[#ffffff00] ml-[2px] mr-[2px] mt-[1px] mb-[1px] pt-[23px] pb-[23px]">
         <div className="flex items-center justify-between">
           <div className="flex-1">
             {/* Player avatar */}
