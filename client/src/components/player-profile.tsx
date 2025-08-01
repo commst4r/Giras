@@ -1,4 +1,6 @@
-import { User, Trophy } from "lucide-react";
+import { User, Trophy, MessageCircle, Phone, Users, X } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
 interface PlayerProfileProps {
   playerData?: {
@@ -16,7 +18,19 @@ interface PlayerProfileProps {
   };
 }
 
+interface Teammate {
+  id: string;
+  name: string;
+  teamId: string;
+}
+
 export default function PlayerProfile({ playerData }: PlayerProfileProps) {
+  const [showTeammates, setShowTeammates] = useState(false);
+  
+  const { data: teammates } = useQuery({
+    queryKey: ["/api/teammates", playerData?.player?.teamId],
+    enabled: !!playerData?.player?.teamId && showTeammates,
+  });
   if (!playerData) {
     return (
       <section className="p-4 fade-in">
@@ -45,7 +59,13 @@ export default function PlayerProfile({ playerData }: PlayerProfileProps) {
             </div>
             
             <h2 className="text-xl font-bold mb-1">{playerData.player.name}</h2>
-            <p className="text-primary-foreground/80 text-sm mb-3">{playerData.team.name}</p>
+            <button 
+              onClick={() => setShowTeammates(true)}
+              className="text-primary-foreground/80 text-sm mb-3 hover:text-primary-foreground transition-colors flex items-center gap-2 touch-feedback"
+            >
+              <span>{playerData.team.name}</span>
+              <Users className="h-4 w-4" />
+            </button>
             
             <div className="bg-primary-foreground/20 rounded-lg p-3 backdrop-blur-sm">
               <div className="flex items-center justify-between">
@@ -62,6 +82,58 @@ export default function PlayerProfile({ playerData }: PlayerProfileProps) {
           </div>
         </div>
       </div>
+
+      {/* Teammates Modal */}
+      {showTeammates && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md max-h-[80vh] overflow-hidden">
+            {/* Modal Header */}
+            <div className="bg-primary text-primary-foreground p-4 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Users className="h-5 w-5" />
+                <h3 className="text-lg font-bold">أعضاء الفريق</h3>
+              </div>
+              <button
+                onClick={() => setShowTeammates(false)}
+                className="p-2 hover:bg-primary-foreground/20 rounded-full transition-colors touch-feedback"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Modal Content */}
+            <div className="p-4 max-h-[60vh] overflow-y-auto" dir="rtl">
+              {teammates && teammates.length > 0 ? (
+                <div className="space-y-3">
+                  {teammates.map((teammate: Teammate) => (
+                    <div key={teammate.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                          <User className="h-5 w-5 text-primary" />
+                        </div>
+                        <span className="font-medium text-gray-800">{teammate.name}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button className="p-2 bg-blue-50 text-blue-600 rounded-full hover:bg-blue-100 transition-colors touch-feedback">
+                          <MessageCircle className="h-4 w-4" />
+                        </button>
+                        <button className="p-2 bg-green-50 text-green-600 rounded-full hover:bg-green-100 transition-colors touch-feedback">
+                          <Phone className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 text-gray-500">
+                  <Users className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                  <p>لا توجد بيانات الأعضاء</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

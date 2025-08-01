@@ -33,12 +33,9 @@ export default function Home() {
     <div className="max-w-sm mx-auto bg-white min-h-screen shadow-xl relative" dir="rtl">
       {/* Header */}
       <header className="bg-primary text-primary-foreground p-4 sticky top-0 z-50 shadow-lg">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-reverse space-x-3">
-            <Trophy className="h-5 w-5" />
-            <h1 className="text-lg font-bold">إدارة الفريق</h1>
-          </div>
-          
+        <div className="flex items-center space-x-reverse space-x-3">
+          <Trophy className="h-5 w-5" />
+          <h1 className="text-lg font-bold">إدارة الفريق</h1>
         </div>
       </header>
 

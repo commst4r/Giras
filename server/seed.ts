@@ -41,11 +41,65 @@ export async function seedData() {
       wins: 1,
     }).returning();
 
-    // Create player
-    await db.insert(players).values({
-      name: "أحمد محمد",
-      teamId: team1.id,
-    });
+    // Create multiple players for teams
+    await db.insert(players).values([
+      // Team 1 players
+      {
+        name: "أحمد محمد",
+        teamId: team1.id,
+      },
+      {
+        name: "خالد أحمد",
+        teamId: team1.id,
+      },
+      {
+        name: "سالم يوسف",
+        teamId: team1.id,
+      },
+      {
+        name: "عمر محمود",
+        teamId: team1.id,
+      },
+      // Team 2 players
+      {
+        name: "محمد علي", 
+        teamId: team2.id,
+      },
+      {
+        name: "حسن إبراهيم",
+        teamId: team2.id,
+      },
+      {
+        name: "فيصل عبدالله",
+        teamId: team2.id,
+      },
+      // Team 3 players
+      {
+        name: "علي أحمد",
+        teamId: team3.id,
+      },
+      {
+        name: "سعد محمد",
+        teamId: team3.id,
+      },
+      {
+        name: "ناصر عبدالرحمن",
+        teamId: team3.id,
+      },
+      // Team 4 players
+      {
+        name: "يوسف سالم",
+        teamId: team4.id,
+      },
+      {
+        name: "راشد محمد",
+        teamId: team4.id,
+      },
+      {
+        name: "عبدالله خالد",
+        teamId: team4.id,
+      },
+    ]);
 
     // Create some todos
     await db.insert(todos).values([

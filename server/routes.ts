@@ -34,6 +34,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get teammates by team ID
+  app.get("/api/teammates/:teamId", async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const teammates = await db.select().from(players).where(eq(players.teamId, teamId));
+      res.json(teammates);
+    } catch (error) {
+      console.error("Error fetching teammates:", error);
+      res.status(500).json({ error: "Failed to fetch teammates" });
+    }
+  });
+
   // Get todos for current team
   app.get("/api/todos/:teamId", async (req, res) => {
     try {
