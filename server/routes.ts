@@ -1,0 +1,86 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertTodoSchema } from "@shared/schema";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Get current player (assuming first player for simplicity)
+  app.get("/api/player", async (req, res) => {
+    try {
+      const players = Array.from((storage as any).players.values());
+      const player = players[0];
+      if (!player) {
+        return res.status(404).json({ message: "Player not found" });
+      }
+      
+      const team = await storage.getTeam(player.teamId);
+      res.json({ player, team });
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Get all teams ranked by points
+  app.get("/api/teams", async (req, res) => {
+    try {
+      const teams = await storage.getAllTeams();
+      res.json(teams);
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Get todos for current team
+  app.get("/api/todos/:teamId", async (req, res) => {
+    try {
+      const { teamId } = req.params;
+      const todos = await storage.getTodosByTeam(teamId);
+      res.json(todos);
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Create new todo
+  app.post("/api/todos", async (req, res) => {
+    try {
+      const todoData = insertTodoSchema.parse(req.body);
+      const todo = await storage.createTodo(todoData);
+      res.json(todo);
+    } catch (error) {
+      res.status(400).json({ message: "Invalid todo data" });
+    }
+  });
+
+  // Update todo
+  app.patch("/api/todos/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const updates = req.body;
+      const todo = await storage.updateTodo(id, updates);
+      if (!todo) {
+        return res.status(404).json({ message: "Todo not found" });
+      }
+      res.json(todo);
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Delete todo
+  app.delete("/api/todos/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteTodo(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Todo not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
