@@ -84,12 +84,12 @@ export async function seedData() {
           description: "مباراة مهمة في الدوري المحلي"
         },
         {
-          title: "تدريب جماعي",
+          title: "فعالية تدريبية",
           date: "2025-08-03",
           time: "16:30",
           location: "ملعب التدريب",
-          type: "training",
-          description: "تدريب على التكتيكات الجديدة"
+          type: "event",
+          description: "فعالية تدريبية للفريق"
         },
         {
           title: "اجتماع الفريق",

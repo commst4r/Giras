@@ -29,7 +29,7 @@ export const events = pgTable("events", {
   date: text("date").notNull(),
   time: text("time").notNull(),
   location: text("location").notNull(),
-  type: text("type", { enum: ["match", "training", "meeting"] }).notNull(),
+  type: text("type", { enum: ["match", "event", "meeting"] }).notNull(),
   description: text("description"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

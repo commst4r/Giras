@@ -15,7 +15,7 @@ interface Event {
   date: string;
   time: string;
   location: string;
-  type: "match" | "training" | "meeting";
+  type: "match" | "event" | "meeting";
   description?: string;
 }
 
@@ -25,7 +25,7 @@ interface EditingEvent {
   date: string;
   time: string;
   location: string;
-  type: "match" | "training" | "meeting";
+  type: "match" | "event" | "meeting";
   description: string;
 }
 
@@ -112,7 +112,7 @@ export default function Schedules() {
       date: "",
       time: "",
       location: "",
-      type: "training",
+      type: "event",
       description: ""
     });
   };
@@ -162,7 +162,7 @@ export default function Schedules() {
     switch (type) {
       case "match":
         return "bg-red-50 text-red-700 border-red-200";
-      case "training":
+      case "event":
         return "bg-blue-50 text-blue-700 border-blue-200";
       case "meeting":
         return "bg-yellow-50 text-yellow-700 border-yellow-200";
@@ -175,8 +175,8 @@ export default function Schedules() {
     switch (type) {
       case "match":
         return "مباراة";
-      case "training":
-        return "تدريب";
+      case "event":
+        return "فعالية";
       case "meeting":
         return "اجتماع";
       default:
@@ -268,7 +268,7 @@ export default function Schedules() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="training">تدريب</SelectItem>
+                    <SelectItem value="event">فعالية</SelectItem>
                     <SelectItem value="match">مباراة</SelectItem>
                     <SelectItem value="meeting">اجتماع</SelectItem>
                   </SelectContent>

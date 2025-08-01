@@ -2,7 +2,14 @@
 
 ## Overview
 
-This is a sports team management application built with a full-stack architecture using React, Express.js, and PostgreSQL. The app provides team management features including player profiles, todo lists for teams, and team rankings. The application is designed as a mobile-first experience with Arabic language support (RTL layout).
+This is a sports team management application built with a full-stack architecture using React, Express.js, and PostgreSQL. The app provides team management features including player profiles, todo lists for teams, team rankings, and a comprehensive schedules system with full CRUD capabilities. The application is designed as a mobile-first experience with Arabic language support (RTL layout).
+
+## Recent Changes (August 1, 2025)
+
+- **Schedules Feature**: Created a separate schedules page with full editing capabilities
+- **Event Types**: Updated to use Arabic event types: "مباراة" (match), "فعالية" (event), "اجتماع" (meeting)  
+- **Navigation**: Updated bottom navigation to route to schedules page instead of scrolling
+- **Database**: Added events table with full CRUD API endpoints
 
 ## User Preferences
 
