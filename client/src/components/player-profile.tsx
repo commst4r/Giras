@@ -1,4 +1,4 @@
-import { Trophy } from "lucide-react";
+import { User, Trophy } from "lucide-react";
 
 interface PlayerProfileProps {
   playerData?: {
@@ -23,9 +23,7 @@ export default function PlayerProfile({ playerData }: PlayerProfileProps) {
         <div className="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-6 text-primary-foreground shadow-lg mb-6 animate-pulse">
           <div className="flex items-center justify-between">
             <div className="flex-1">
-              <div className="w-16 h-16 bg-primary-foreground/20 rounded-full flex items-center justify-center mb-4 overflow-hidden">
-                <div className="w-full h-full bg-primary-foreground/20 rounded-full animate-pulse"></div>
-              </div>
+              <div className="w-16 h-16 bg-primary-foreground/20 rounded-full flex items-center justify-center mb-4"></div>
               <div className="h-6 bg-primary-foreground/20 rounded mb-2"></div>
               <div className="h-4 bg-primary-foreground/20 rounded mb-3 w-3/4"></div>
               <div className="bg-primary-foreground/20 rounded-lg p-3 h-16"></div>
@@ -42,12 +40,8 @@ export default function PlayerProfile({ playerData }: PlayerProfileProps) {
         <div className="flex items-center justify-between">
           <div className="flex-1">
             {/* Player avatar */}
-            <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 shadow-inner overflow-hidden">
-              <img 
-                src="/attached_assets/Screenshot_20250730_133105_WhatsApp_1754047230993.jpg" 
-                alt="فرسان النخبة" 
-                className="w-full h-full object-cover rounded-full"
-              />
+            <div className="w-16 h-16 bg-primary-foreground rounded-full flex items-center justify-center mb-4 shadow-inner">
+              <User className="text-primary h-6 w-6" />
             </div>
             
             <h2 className="text-xl font-bold mb-1">{playerData.player.name}</h2>
