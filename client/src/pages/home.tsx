@@ -38,11 +38,7 @@ export default function Home() {
             <Trophy className="h-5 w-5" />
             <h1 className="text-lg font-bold">إدارة الفريق</h1>
           </div>
-          <button className="touch-feedback p-2 rounded-full hover:bg-primary/80 transition-colors">
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
+          
         </div>
       </header>
 
