@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy, Home as HomeIcon } from "lucide-react";
+import { Trophy, Home as HomeIcon, Calendar } from "lucide-react";
 import PlayerProfile from "@/components/player-profile";
 import TodoSection from "@/components/todo-section";
 import TeamRankings from "@/components/team-rankings";
+import SchedulesSection from "@/components/schedules-section";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("home");
@@ -48,6 +49,7 @@ export default function Home() {
       <main className="pb-20 custom-scroll overflow-y-auto">
         <PlayerProfile playerData={playerData} />
         <TodoSection teamId={playerData?.player?.teamId} />
+        <SchedulesSection />
         <TeamRankings teams={teams} currentTeamId={playerData?.player?.teamId} />
       </main>
 
@@ -59,12 +61,28 @@ export default function Home() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
               setActiveTab("home");
             }}
-            className={`flex flex-col items-center py-3 px-6 transition-colors touch-feedback ${
+            className={`flex flex-col items-center py-2 px-4 transition-colors touch-feedback ${
               activeTab === "home" ? "text-primary" : "text-gray-400 hover:text-primary"
             }`}
           >
-            <HomeIcon className="h-6 w-6 mb-1" />
-            <span className={`text-sm ${activeTab === "home" ? "font-medium" : ""}`}>الرئيسية</span>
+            <HomeIcon className="h-5 w-5 mb-1" />
+            <span className={`text-xs ${activeTab === "home" ? "font-medium" : ""}`}>الرئيسية</span>
+          </button>
+          
+          <button 
+            onClick={() => {
+              const schedulesSection = document.getElementById('schedules-section');
+              if (schedulesSection) {
+                schedulesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setActiveTab("schedules");
+              }
+            }}
+            className={`flex flex-col items-center py-2 px-4 transition-colors touch-feedback ${
+              activeTab === "schedules" ? "text-primary" : "text-gray-400 hover:text-primary"
+            }`}
+          >
+            <Calendar className="h-5 w-5 mb-1" />
+            <span className={`text-xs ${activeTab === "schedules" ? "font-medium" : ""}`}>المواعيد</span>
           </button>
           
           <button 
@@ -75,12 +93,12 @@ export default function Home() {
                 setActiveTab("rankings");
               }
             }}
-            className={`flex flex-col items-center py-3 px-6 transition-colors touch-feedback ${
+            className={`flex flex-col items-center py-2 px-4 transition-colors touch-feedback ${
               activeTab === "rankings" ? "text-primary" : "text-gray-400 hover:text-primary"
             }`}
           >
-            <Trophy className="h-6 w-6 mb-1" />
-            <span className={`text-sm ${activeTab === "rankings" ? "font-medium" : ""}`}>الترتيب</span>
+            <Trophy className="h-5 w-5 mb-1" />
+            <span className={`text-xs ${activeTab === "rankings" ? "font-medium" : ""}`}>الترتيب</span>
           </button>
         </div>
       </nav>
