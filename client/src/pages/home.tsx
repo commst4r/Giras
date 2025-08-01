@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Trophy, Home as HomeIcon } from "lucide-react";
 import PlayerProfile from "@/components/player-profile";
@@ -5,6 +6,8 @@ import TodoSection from "@/components/todo-section";
 import TeamRankings from "@/components/team-rankings";
 
 export default function Home() {
+  const [activeTab, setActiveTab] = useState("home");
+  
   const { data: playerData, isLoading: isPlayerLoading } = useQuery({
     queryKey: ["/api/player"],
   });
@@ -51,9 +54,17 @@ export default function Home() {
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 right-0 left-0 max-w-sm mx-auto bg-white border-t border-gray-200 shadow-lg">
         <div className="flex items-center justify-around py-3">
-          <button className="flex flex-col items-center py-3 px-6 text-primary touch-feedback">
+          <button 
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setActiveTab("home");
+            }}
+            className={`flex flex-col items-center py-3 px-6 transition-colors touch-feedback ${
+              activeTab === "home" ? "text-primary" : "text-gray-400 hover:text-primary"
+            }`}
+          >
             <HomeIcon className="h-6 w-6 mb-1" />
-            <span className="text-sm font-medium">الرئيسية</span>
+            <span className={`text-sm ${activeTab === "home" ? "font-medium" : ""}`}>الرئيسية</span>
           </button>
           
           <button 
@@ -61,12 +72,15 @@ export default function Home() {
               const rankingsSection = document.getElementById('team-rankings');
               if (rankingsSection) {
                 rankingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setActiveTab("rankings");
               }
             }}
-            className="flex flex-col items-center py-3 px-6 text-gray-400 hover:text-primary transition-colors touch-feedback"
+            className={`flex flex-col items-center py-3 px-6 transition-colors touch-feedback ${
+              activeTab === "rankings" ? "text-primary" : "text-gray-400 hover:text-primary"
+            }`}
           >
             <Trophy className="h-6 w-6 mb-1" />
-            <span className="text-sm">الترتيب</span>
+            <span className={`text-sm ${activeTab === "rankings" ? "font-medium" : ""}`}>الترتيب</span>
           </button>
         </div>
       </nav>
