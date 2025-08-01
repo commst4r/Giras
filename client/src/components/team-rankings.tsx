@@ -15,7 +15,7 @@ interface TeamRankingsProps {
 export default function TeamRankings({ teams, currentTeamId }: TeamRankingsProps) {
   if (!teams) {
     return (
-      <section className="px-4 mb-6 fade-in">
+      <section id="team-rankings" className="px-4 mb-6 fade-in">
         <div className="bg-white rounded-2xl shadow-lg border border-gray-100">
           <div className="p-4 border-b border-gray-100">
             <h3 className="text-lg font-bold text-primary flex items-center">
@@ -69,7 +69,7 @@ export default function TeamRankings({ teams, currentTeamId }: TeamRankingsProps
   };
 
   return (
-    <section className="px-4 mb-6 fade-in">
+    <section id="team-rankings" className="px-4 mb-6 fade-in">
       <div className="bg-white rounded-2xl shadow-lg border border-gray-100">
         <div className="p-4 border-b border-gray-100">
           <h3 className="text-lg font-bold text-primary flex items-center">

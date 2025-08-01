@@ -56,7 +56,15 @@ export default function Home() {
             <span className="text-sm font-medium">الرئيسية</span>
           </button>
           
-          <button className="flex flex-col items-center py-3 px-6 text-gray-400 hover:text-primary transition-colors touch-feedback">
+          <button 
+            onClick={() => {
+              const rankingsSection = document.getElementById('team-rankings');
+              if (rankingsSection) {
+                rankingsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }}
+            className="flex flex-col items-center py-3 px-6 text-gray-400 hover:text-primary transition-colors touch-feedback"
+          >
             <Trophy className="h-6 w-6 mb-1" />
             <span className="text-sm">الترتيب</span>
           </button>
