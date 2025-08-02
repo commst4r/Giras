@@ -6,13 +6,11 @@ import { db } from "./db";
 import { eq } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Get current player (assuming first player for simplicity)
+  // Get current player (specific player ID)
   app.get("/api/player", async (req, res) => {
     try {
-      // For now, we'll get the first player from the database
-      // In a real app, this would be based on authentication
-      const allPlayers = await db.select().from(players);
-      const player = allPlayers[0];
+      // Return specific player with ID 27043a4d-a62b-4c6c-a7ca-9bd4b3b86e8e
+      const [player] = await db.select().from(players).where(eq(players.id, "27043a4d-a62b-4c6c-a7ca-9bd4b3b86e8e"));
       if (!player) {
         return res.status(404).json({ message: "Player not found" });
       }
